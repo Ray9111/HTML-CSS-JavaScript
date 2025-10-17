@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-Tw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javascript</title>
+</head>
+<body>
+    <script src="script.js"></script>
+    <button onclick="console.log('hellp');">say hello</button>
+
+    <button type="button" onclick="sayhello()">Hi</button>
+    <script>
+        function sayhello(){
+            alert("Hello");
+        }
+    </script>
+    <div id="box" style="width:100px; height:100px; background:pink;"></div>
+
+    <script>
+    let box = document.getElementById("box");
+    box.addEventListener("mouseover", () => { // 當滑鼠放到 box 上，就會變成亮藍色
+    box.style.backgroundColor = "lightblue";
+    });
+    box.addEventListener("mouseout", () => { // 當滑鼠移開 box 上，就會變成粉紅色
+    box.style.backgroundColor = "pink";
+    });
+</script>
+    <input type="text" id="nameInput" placeholder=" 輸入你的名字 ">
+    <p id="display"></p>
+
+    <script>
+        let input = document.getElementById("nameInput");
+        let display = document.getElementById("display");
+
+        input.addEventListener("input", function() {
+        display.innerText = "你好，" + input.value + "！";
+        });
+    </script>
+
+<!-- 表單區域 -->
+<form id="myForm">
+    <input type="text" id="myInput" placeholder="輸入文字">
+    <button type="submit">送出</button>
+  </form>
+
+  <!-- 顯示結果的區域 -->
+  <p id="output"></p>
+
+<script>
+  // 綁定表單送出事件
+    document.getElementById("myForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // 阻止表單預設送出（避免頁面刷新）
+
+    // 取得輸入框的文字
+    let text = document.getElementById("myInput").value;
+
+    // 將文字顯示到 <p> 標籤中
+    document.getElementById("output").innerText = text;
+    });
+</script>
+
+
+</body>
+</html>
